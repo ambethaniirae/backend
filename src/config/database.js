@@ -2,6 +2,10 @@ import mongoose from 'mongoose';
 
 class Database {
   async connect() {
+    if (mongoose.connection.readyState === 1) {
+      return;
+    }
+
     const mongoUri = process.env.MONGODB_URI;
 
     if (!mongoUri) {
